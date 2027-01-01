@@ -1,3 +1,4 @@
+import { Acquisition } from './Acquisition'
 import { Paths } from './Paths'
 import { SceneFiles } from './SceneFiles'
 import { useRef, useState } from 'react'
@@ -75,7 +76,7 @@ function Field({label,value,commit,axis}:{label:string,value:number,commit:(x:nu
     }}/></label>
 }
 
-function Inspector({obj,onChange,onAction}:Pick<EditorProps,'onChange'|'onAction'> & {obj?:SceneObject}){
+function Inspector({obj,onChange,onAction,onRename}:Pick<EditorProps,'onChange'|'onAction'|'onRename'> & {obj?:SceneObject}){
   if(!obj) return <><h2><SlidersHorizontal/>Инспектор</h2><p>Выберите прибор на столе или в списке сцены.</p></>
   const degrees=180/Math.PI
   const units:Record<string,[string,number]>={
@@ -89,6 +90,18 @@ function Inspector({obj,onChange,onAction}:Pick<EditorProps,'onChange'|'onAction
     </h2>
     <section key={obj.id}>
       <b>{obj.name}</b>
+      {obj.type==='detector' && <label className="field">ID
+        <input aria-label="ID детектора" defaultValue={obj.id} maxLength={32}
+          onKeyDown={e=>{
+            if(e.key==='Escape') e.currentTarget.value=obj.id
+            if(e.key==='Enter'||e.key==='Escape') e.currentTarget.blur()
+          }}
+          onBlur={e=>{
+            const id=e.currentTarget.value.trim()
+            e.currentTarget.value=obj.id
+            onRename(obj.id,id)
+          }}/>
+      </label>}
       {([['positionM','Положение, мм',1000],['rotationRad','Поворот, °',degrees],['apertureM','Апертура, мм',1000]] as const).map(([key,title,scale])=>
         <div key={key}><h3>{title}</h3><div className="fields">{obj[key].map((v,i)=>{
           const axis=(key==='apertureM'?'ШВ':'XYZ')[i]
@@ -108,13 +121,14 @@ function Inspector({obj,onChange,onAction}:Pick<EditorProps,'onChange'|'onAction
   </>
 }
 
-function Results({result}:{result:SolveResult}){
+function Results({result,scene}:{result:SolveResult,scene:EditorProps["scene"]}){
   const [detail,setDetail]=useState(false)
   const ok=result.status==='ok'
   return <footer>
     <div className="tabs"><Activity size={17}/>Расчёт
       <small className={ok?'':'warning'}>{ok?'Готово':result.status}</small>
-      <Paths result={result}/>
+      <Acquisition scene={scene} ok={ok} revision={result.revision}/>
+      <Paths result={result} photon={scene.objects.some(o=>o.type==='singlePhoton')}/>
       <button className="end" aria-pressed={detail} onClick={()=>setDetail(!detail)}>Диагностика ({result.diagnostics.length})</button>
     </div>
     {ok&&!detail ? <div className="outcomes">
@@ -146,7 +160,7 @@ export function Editor(p:EditorProps){
           <button aria-pressed={scene.layers.labels} onClick={()=>p.onLayer('labels')}><Tags/>Метки</button>
         </div>
       </div>
-      <Results result={p.result}/>
+      <Results result={p.result} scene={scene}/>
     </main>
     <aside className="right">
       <h2><Layers/>Сцена<small>{scene.objects.length}</small></h2>

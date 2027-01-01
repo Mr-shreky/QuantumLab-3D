@@ -35,8 +35,10 @@ export function validateDataset(value: unknown): value is Dataset {
   if (scan) expected.set('scan_value', scan.unit)
   const ids = meta.scene.objects.filter(o => o.type === 'detector').map(o => o.id)
   if (columns.includes(SOURCE_RETURN + '_counts')) ids.push(SOURCE_RETURN)
+  if (meta.detector_ids.length !== ids.length || !ids.every(id => meta.detector_ids.includes(id))) return false
   for (const id of ids) {
     for (const suffix of ['expected_counts', 'counts', 'signal']) {
+      if (expected.has(id + '_' + suffix)) return false
       expected.set(id + '_' + suffix, 'counts')
     }
   }

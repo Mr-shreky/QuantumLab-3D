@@ -11,7 +11,7 @@ export default defineConfig({
     launchOptions: { executablePath: process.env.CHROMIUM_PATH, args: ['--enable-unsafe-swiftshader'] },
   },
   webServer: {
-    command: 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',
+    command: 'npm run ' + (process.env.TEST_DIST ? 'preview' : 'dev') + ' -- --host 127.0.0.1 --port 4173 --strictPort',
     url: baseURL,
   },
 })

@@ -16,8 +16,8 @@ export function phase(rad: number): Complex {
   return { re: Math.cos(rad), im: Math.sin(rad) }
 }
 
-export function propagation(lengthM: number, wavelengthM: number): Complex {
-  return phase(2 * Math.PI * ((lengthM % wavelengthM) / wavelengthM))
+export function propagation(lengthM: number, wavelengthM: number, distanceError = 0): Complex {
+  return phase(2 * Math.PI * (((lengthM % wavelengthM) + distanceError) / wavelengthM))
 }
 
 // Одна и та же пара коэффициентов для обоих направлений.

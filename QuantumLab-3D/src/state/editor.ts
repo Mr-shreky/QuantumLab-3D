@@ -18,6 +18,7 @@ type State = Snapshot & {
 
 export type Command =
   | { kind: Action }
+  | { kind: 'rename', id: string, next: string }
   | { kind: 'import', scene: SceneDocument }
   | { kind: 'add', type: ElementType }
   | { kind: 'select', id: string | null }
@@ -113,6 +114,13 @@ export function reduce(state: State, command: Command): State {
     }
     case 'delete':
       return selected ? commit({ scene: { ...scene, objects: objects.filter(o => o.id !== selected) }, selected: null }) : state
+    case 'rename': {
+      const id = command.next
+      if (id === command.id || !objects.some(o => o.type === 'detector' && o.id === command.id)) return state
+      if (!/^[a-z][a-z0-9_]{0,31}$/.test(id) || id === 'source_return' || objects.some(o => o.id === id))
+        return { ...state, error: 'Нужен уникальный ID до 32 символов. Начните с a–z, далее a–z, 0–9 или _.' }
+      return commit({scene:{ ...scene, objects:objects.map(o=>o.id===command.id ? {...o,id} : o) }, selected:id})
+    }
     case 'change': {
       if (!objects.some(o => o.id === command.object.id)) return state
       return commit({ scene: { ...scene, objects: objects.map(o => o.id === command.object.id ? command.object : o) }, selected })

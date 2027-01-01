@@ -55,15 +55,15 @@ export function measure(paths: Terminal[], scene: SceneDocument, options: Solver
   for (const [index, mode] of groups.entries()) {
     const { detectorId } = mode[0]
     const amplitude = mode.reduce((sum, p) => add(sum, p.amplitude), { re: 0, im: 0 })
+    for (const { opticalLengthM, amplitude, elementIds } of mode) {
+      contributions.push({ detectorId, modeId: String(index), opticalLengthM, amplitude, elementIds })
+    }
     if (detectorId === null) {
       escaped += intensity(amplitude)
       continue
     }
     if (detectorId === SOURCE_RETURN) efficiencies.set(SOURCE_RETURN, 1)
     incident.set(detectorId, (incident.get(detectorId) ?? 0) + intensity(amplitude))
-    for (const { opticalLengthM, amplitude, elementIds } of mode) {
-      contributions.push({ detectorId, modeId: String(index), opticalLengthM, amplitude, elementIds })
-    }
   }
 
   const outcomes: TerminalOutcome[] = []

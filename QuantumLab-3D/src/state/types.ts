@@ -20,6 +20,7 @@ export interface EditorProps extends ViewportProps {
   canUndo: boolean
   canRedo: boolean
   error: string
+  onRename: (id: string, next: string) => void
   onImport: (scene: SceneDocument) => void
   onTool: (tool: Tool) => void
   onSnap: () => void

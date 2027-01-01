@@ -59,7 +59,7 @@ export const solve: Solve = (scene, revision, options = DEFAULT_SOLVER_OPTIONS) 
       fromM: origin, toM: hit?.point ?? offset(origin, direction, 1), elementId: hit?.surface.object.id ?? null,
     })
     if (!hit) {
-      paths.push({ ...path, detectorId: null, elementIds: [] })
+      paths.push({ ...path, detectorId: null, elementIds: [source.id, ...visits.map(v => v.id)] })
       continue
     }
 
@@ -74,7 +74,7 @@ export const solve: Solve = (scene, revision, options = DEFAULT_SOLVER_OPTIONS) 
       return stop('unsupported', 'cycle', 'Луч повторно вошёл в тот же порт. Обнаружен цикл.', id)
     }
 
-    const amplitude = multiply(path.amplitude, propagation(distance, wavelengthM))
+    const amplitude = multiply(path.amplitude, propagation(distance, wavelengthM, hit.distanceError))
     const opticalLengthM = path.opticalLengthM + distance
     const next = { pathId, origin: point, direction, opticalLengthM, visits: [...visits, visit] }
     switch (object.type) {

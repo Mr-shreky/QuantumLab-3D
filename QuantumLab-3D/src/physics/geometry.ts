@@ -17,7 +17,7 @@ export function difference(a: Vec3, b: Vec3): Vec3 {
   return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 }
 
-export function offset(a: Vec3, d: Vec3, t: number): Vec3 {
+export function offset(a: Vec3, d: Vec3, t: number): [number, number, number] {
   return [a[0] + d[0] * t, a[1] + d[1] * t, a[2] + d[2] * t]
 }
 
@@ -70,9 +70,18 @@ export interface Hit {
   surface: Surface
   point: Vec3
   distance: number
+  distanceError: number
+}
+
+// TwoDiff: a − b = high + low точно, даже если длина округлилась.
+function differenceError(a: number, b: number, high: number) {
+  const bVirtual = a - high
+  return (a - (high + bVirtual)) + (bVirtual - b)
 }
 
 export function nearest(ray: Ray, surfaces: Surface[], lastId: string): Hit | 'ambiguous' | undefined {
+  const axis = ray.direction.findIndex((d, i) => Math.abs(d) === 1
+    && ray.direction.every((v, j) => i === j || v === 0))
   let nearestHit: Hit | undefined
   let secondDistance = Infinity
   for (const s of surfaces) {
@@ -88,13 +97,22 @@ export function nearest(ray: Ray, surfaces: Surface[], lastId: string): Hit | 'a
     // устраняется потеря разряда в произведении L*n[i] перед делением.
     const estimate = numerator / cosine
     const residual = offset(delta, ray.direction, -estimate)
-    const distance = estimate + dot(residual, s.normal) / cosine
+    let distance = estimate + dot(residual, s.normal) / cosine
+    let distanceError = 0
+    // Координата пересечения известна точно, если поперечные слагаемые
+    // уравнения плоскости равны нулю. Не теряем младшие биты при разбиении плеча.
+    const axialHit = axis >= 0 && delta.every((v, i) => i === axis || v === 0 || s.normal[i] === 0)
+    if (axialHit) {
+      distance = delta[axis] * ray.direction[axis]
+      distanceError = differenceError(s.object.positionM[axis], ray.origin[axis], delta[axis]) * ray.direction[axis]
+    }
     if (distance <= HIT_EPSILON_M) continue
     const point = offset(ray.origin, ray.direction, distance)
+    if (axialHit) point[axis] = s.object.positionM[axis]
     if (!inside(s, point)) continue
     if (!nearestHit || distance < nearestHit.distance) {
       secondDistance = nearestHit?.distance ?? Infinity
-      nearestHit = { surface: s, point, distance }
+      nearestHit = { surface: s, point, distance, distanceError }
     } else {
       secondDistance = Math.min(secondDistance, distance)
     }

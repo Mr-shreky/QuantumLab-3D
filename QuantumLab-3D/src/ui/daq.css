@@ -1,0 +1,29 @@
+.tabs .daq-open{background:#1d393a;color:var(--accent)}
+dialog.daq{width:1010px;max-width:95vw;max-height:92dvh;padding:0;white-space:normal;font-size:13px;font-weight:400}
+.daq h2{height:56px;padding:0 20px}
+.daq-grid{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.daq form{padding:18px;background:#1e242e;border-right:1px solid var(--line)}
+.daq fieldset{margin:0;padding:0;border:none;display:grid;gap:12px;min-width:0;color:#c0ccda}
+.daq label{display:grid;gap:5px;min-width:0;font-size:12px}
+.daq input:not([type=checkbox]),.daq select{position:static;opacity:1;border:1px solid #3c4654;padding:8px;border-radius:6px;min-width:0;width:100%;color:#edf5ff;background:#121720}
+.daq input{accent-color:var(--accent)}
+.daq-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.daq form button{margin-top:18px;width:100%;font-size:14px;font-weight:600;background:var(--accent);color:#112529;min-height:39px}
+.daq form button svg{color:inherit}
+.daq .daq-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.measurement{padding:20px;align-content:center;min-width:0}
+.measurement span{color:var(--muted);font-size:12px}
+.measurement select{width:auto;margin-right:8px}
+.measurement .daq-line{margin:12px 0}
+.measurement [aria-pressed=false]{text-decoration:line-through;opacity:.65}
+.measurement [role=alert]{color:#ffb07e}
+.measurement svg[role=img]{width:100%;background:#10151d;border-radius:8px;fill:#acbacc;font:11px monospace}
+.measurement progress{margin-top:15px}
+.daq-empty{text-align:center;max-width:355px;margin:auto}
+.daq-empty h3{color:#eaf7ff;font-size:19px;font-weight:600}
+.exports button{background:#29323d;padding:7px 12px;color:#dcf7ff}
+@media(max-width:760px){.daq-grid{grid-template-columns:1fr}.daq h2{padding:0 7px}.daq h2 small{font-size:10px}.measurement{padding:10px}}
+.daq input[type=checkbox]{appearance:auto;width:16px;height:16px;margin:0}
+.daq input:focus-visible{outline:2px solid var(--accent)}
+.daq form button:hover:enabled{color:#112529;background:#9bf7e8}
+.daq-line button{max-width:100%;overflow-wrap:anywhere;white-space:normal}

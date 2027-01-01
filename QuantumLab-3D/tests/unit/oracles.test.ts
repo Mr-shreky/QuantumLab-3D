@@ -138,3 +138,15 @@ it('P09 overlapping nearest detectors are ambiguous in either order', () => {
     expect(result).not.toHaveProperty('detectorProbabilities')
   }
 })
+
+it('P08 includes the open bright mode in the pre-detection state', () => {
+  const base: unknown = JSON.parse(mzi)
+  if (!validateScene(base)) throw new Error('Invalid fixture')
+  const result = check({...base,objects:base.objects.filter(o=>o.id!=='d1')})
+  const paths = result.contributions.filter(p=>p.detectorId===null)
+  expect(paths).toHaveLength(2)
+  expect(paths[0].modeId).toBe(paths[1].modeId)
+  const [a,b] = paths.map(p=>p.amplitude)
+  expect((a.re+b.re)**2+(a.im+b.im)**2).toBeCloseTo(1,8)
+  for(const path of paths) expect(path.elementIds.at(-1)).toBe('bs2')
+})

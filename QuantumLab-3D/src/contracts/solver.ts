@@ -30,7 +30,8 @@ export interface TraceSegment {
 }
 
 export interface PathContribution {
-  readonly detectorId: ElementId
+  /** null denotes an open output at the last optical surface. */
+  readonly detectorId: ElementId | null
   readonly modeId: string
   readonly opticalLengthM: number
   readonly amplitude: Complex
