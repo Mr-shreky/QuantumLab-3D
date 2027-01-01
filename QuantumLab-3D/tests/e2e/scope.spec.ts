@@ -1,0 +1,20 @@
+import { test, expect } from '@playwright/test'
+
+test('Michelson voltage matches primer and round-trips via TXT', async ({page})=>{
+  await page.goto('/')
+  await page.getByLabel('Сцена',{exact:true}).selectOption('michelson')
+  await page.getByRole('button',{name:'DAQ',exact:true}).click()
+  await page.getByRole('button',{name:'Осциллограф'}).click()
+  const file=page.getByLabel('Сравнить с TXT')
+  await file.setInputFiles('../primer.txt')
+  await expect(page.getByText(/СКО по всем точкам · 1\.78\d мВ/)).toBeVisible()
+  const download=page.waitForEvent('download')
+  await page.getByText('Скачать модель TXT').click()
+  await file.setInputFiles(await (await download).path())
+  await expect(page.getByText(/СКО по всем точкам · 0\.000 мВ/)).toBeVisible()
+  await page.getByLabel("Шаг, мкс").fill("1000")
+  await expect(page.getByText(/Шаг слишком велик/)).toBeVisible()
+  await page.getByLabel("Шаг, мкс").fill("1")
+  await page.getByLabel('Амплитуда, мкм').fill('0')
+  await expect(page.getByText(/СКО по всем точкам · 0\.000 мВ/)).toHaveCount(0)
+})

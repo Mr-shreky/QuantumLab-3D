@@ -1,4 +1,4 @@
-import './daq.css'
+import { Scope } from "./Scope"
 import { useRef, useState, type FormEvent } from 'react'
 import { ChartLine, Play, Square, X } from 'lucide-react'
 import type { DAQConfig, Dataset, SceneDocument } from '../contracts'
@@ -16,6 +16,7 @@ function download(data: Dataset, format:'txt'|'csv'|'json'|'meta') {
 }
 
 export function Acquisition({scene,ok,revision}:{scene:SceneDocument,ok:boolean,revision:number}) {
+  const [scope,setScope]=useState(false)
   const dialog=useRef<HTMLDialogElement>(null)
   const controller=useRef<AbortController|null>(null)
   const source=scene.objects.find(o=>o.type==='laser'||o.type==='singlePhoton')
@@ -67,9 +68,11 @@ export function Acquisition({scene,ok,revision}:{scene:SceneDocument,ok:boolean,
     <button className="daq-open" onClick={()=>dialog.current?.showModal()}><ChartLine/>DAQ</button>
     <dialog className="daq" ref={dialog} aria-label="Сбор данных" onCancel={()=>controller.current?.abort()}>
       <h2><ChartLine/>Сбор данных <small>Синтетические данные</small>
+        <button disabled={running} aria-pressed={scope} onClick={()=>setScope(!scope)}>{scope?"К счётчикам":"Осциллограф"}</button>
         <button className="end" title="Закрыть" onClick={()=>{controller.current?.abort();dialog.current?.close()}}><X/></button>
       </h2>
-      <div className="daq-grid">
+      {scope && <Scope key={revision} scene={scene}/>}
+      <div className="daq-grid" style={scope?{display:"none"}:undefined}>
         <form onSubmit={run}>
           <fieldset disabled={running}>
             <label>Режим<select value={selected} onChange={e=>setMode(e.target.value)}>
