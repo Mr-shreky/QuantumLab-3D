@@ -1,0 +1,193 @@
+{
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "quantumlab-daq"
+        },
+        "version": {
+          "const": 1
+        },
+        "synthetic": {
+          "const": true
+        },
+        "mode": {
+          "enum": [
+            "time",
+            "scan"
+          ]
+        },
+        "dt_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "n_samples": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 100000
+        },
+        "n_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "source_mode": {
+          "enum": [
+            "single_photon",
+            "laser"
+          ]
+        },
+        "photons_per_sample": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "rng_version": {
+          "const": "mulberry32-v1"
+        },
+        "shot_noise": {
+          "type": "boolean"
+        },
+        "electronic_sigma_counts": {
+          "type": "number",
+          "minimum": 0
+        },
+        "measurement_kind": {
+          "enum": [
+            "sampled",
+            "expected"
+          ]
+        },
+        "scan": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "elementId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]{0,31}$"
+                },
+                "parameter": {
+                  "enum": [
+                    "phaseRad",
+                    "wavelengthM"
+                  ]
+                },
+                "unit": {
+                  "enum": [
+                    "rad",
+                    "m"
+                  ]
+                },
+                "start": {
+                  "type": "number"
+                },
+                "end": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "elementId",
+                "parameter",
+                "unit",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detector_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "units": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "s",
+              "rad",
+              "m",
+              "counts"
+            ]
+          }
+        },
+        "scene": {
+          "$ref": "scene.schema.json"
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "synthetic",
+        "mode",
+        "dt_s",
+        "n_samples",
+        "n_rows",
+        "completed",
+        "source_mode",
+        "photons_per_sample",
+        "seed",
+        "rng_version",
+        "shot_noise",
+        "electronic_sigma_counts",
+        "measurement_kind",
+        "scan",
+        "detector_ids",
+        "units",
+        "scene"
+      ],
+      "additionalProperties": false
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "required": [
+    "metadata",
+    "columns",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantumlab.invalid/schemas/daq.schema.json",
+  "title": "QuantumLab DAQ v1"
+}

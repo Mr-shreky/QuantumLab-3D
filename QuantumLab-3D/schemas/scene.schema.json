@@ -1,0 +1,602 @@
+{
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "quantumlab-scene"
+    },
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "objects": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "positionM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationRad": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -6.283185307179586,
+                  "maximum": 6.283185307179586
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "apertureM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 1e-06,
+                  "maximum": 2
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "type": {
+                "const": "laser"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "wavelengthM": {
+                    "type": "number",
+                    "minimum": 2e-07,
+                    "maximum": 2e-06
+                  },
+                  "rateHz": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "wavelengthM",
+                  "rateHz"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "positionM",
+              "rotationRad",
+              "apertureM",
+              "type",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "positionM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationRad": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -6.283185307179586,
+                  "maximum": 6.283185307179586
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "apertureM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 1e-06,
+                  "maximum": 2
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "type": {
+                "const": "singlePhoton"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "wavelengthM": {
+                    "type": "number",
+                    "minimum": 2e-07,
+                    "maximum": 2e-06
+                  }
+                },
+                "required": [
+                  "wavelengthM"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "positionM",
+              "rotationRad",
+              "apertureM",
+              "type",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "positionM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationRad": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -6.283185307179586,
+                  "maximum": 6.283185307179586
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "apertureM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 1e-06,
+                  "maximum": 2
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "type": {
+                "const": "mirror"
+              },
+              "params": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "positionM",
+              "rotationRad",
+              "apertureM",
+              "type",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "positionM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationRad": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -6.283185307179586,
+                  "maximum": 6.283185307179586
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "apertureM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 1e-06,
+                  "maximum": 2
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "type": {
+                "const": "plateSplitter"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "reflectance": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "reflectance"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "positionM",
+              "rotationRad",
+              "apertureM",
+              "type",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "positionM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationRad": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -6.283185307179586,
+                  "maximum": 6.283185307179586
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "apertureM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 1e-06,
+                  "maximum": 2
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "type": {
+                "const": "cubeSplitter"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "reflectance": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "reflectance"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "positionM",
+              "rotationRad",
+              "apertureM",
+              "type",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "positionM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationRad": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -6.283185307179586,
+                  "maximum": 6.283185307179586
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "apertureM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 1e-06,
+                  "maximum": 2
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "type": {
+                "const": "phasePlate"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "phaseRad": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "phaseRad"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "positionM",
+              "rotationRad",
+              "apertureM",
+              "type",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "positionM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -10,
+                  "maximum": 10
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotationRad": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -6.283185307179586,
+                  "maximum": 6.283185307179586
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "apertureM": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 1e-06,
+                  "maximum": 2
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "type": {
+                "const": "detector"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "efficiency": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "efficiency"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "positionM",
+              "rotationRad",
+              "apertureM",
+              "type",
+              "params"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "positionM": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -10,
+            "maximum": 10
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "targetM": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -10,
+            "maximum": 10
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "projection": {
+          "enum": [
+            "perspective",
+            "orthographic"
+          ]
+        }
+      },
+      "required": [
+        "positionM",
+        "targetM",
+        "projection"
+      ],
+      "additionalProperties": false
+    },
+    "layers": {
+      "type": "object",
+      "properties": {
+        "rays": {
+          "type": "boolean"
+        },
+        "directions": {
+          "type": "boolean"
+        },
+        "labels": {
+          "type": "boolean"
+        },
+        "dimensions": {
+          "type": "boolean"
+        },
+        "amplitudes": {
+          "type": "boolean"
+        },
+        "probabilities": {
+          "type": "boolean"
+        },
+        "animation": {
+          "type": "boolean"
+        },
+        "graphs": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rays",
+        "directions",
+        "labels",
+        "dimensions",
+        "amplitudes",
+        "probabilities",
+        "animation",
+        "graphs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "title",
+    "author",
+    "objects",
+    "camera",
+    "layers"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantumlab.invalid/schemas/scene.schema.json",
+  "title": "QuantumLab scene v1"
+}
