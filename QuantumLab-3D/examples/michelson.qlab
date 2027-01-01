@@ -1,0 +1,137 @@
+{
+  "format": "quantumlab-scene",
+  "version": 1,
+  "title": "Интерферометр Майкельсона",
+  "author": "QuantumLab specification",
+  "objects": [
+    {
+      "id": "source",
+      "name": "source",
+      "type": "singlePhoton",
+      "positionM": [
+        -0.1,
+        0,
+        0.05
+      ],
+      "rotationRad": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "wavelengthM": 6.328e-07
+      }
+    },
+    {
+      "id": "bs",
+      "name": "bs",
+      "type": "plateSplitter",
+      "positionM": [
+        0,
+        0,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0.7853981633974483,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "reflectance": 0.5
+      }
+    },
+    {
+      "id": "mx",
+      "name": "mx",
+      "type": "mirror",
+      "positionM": [
+        0.2,
+        0,
+        0.05
+      ],
+      "rotationRad": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {}
+    },
+    {
+      "id": "my",
+      "name": "my",
+      "type": "mirror",
+      "positionM": [
+        0,
+        0.2,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {}
+    },
+    {
+      "id": "d0",
+      "name": "d0",
+      "type": "detector",
+      "positionM": [
+        0,
+        -0.1,
+        0.05
+      ],
+      "rotationRad": [
+        -1.5707963267948966,
+        0,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "efficiency": 1
+      }
+    }
+  ],
+  "camera": {
+    "positionM": [
+      0.5,
+      0.4,
+      0.6
+    ],
+    "targetM": [
+      0.1,
+      0.1,
+      0.05
+    ],
+    "projection": "perspective"
+  },
+  "layers": {
+    "rays": true,
+    "directions": true,
+    "labels": true,
+    "dimensions": true,
+    "amplitudes": true,
+    "probabilities": true,
+    "animation": true,
+    "graphs": true
+  }
+}
