@@ -137,6 +137,11 @@ function create(host:HTMLDivElement, initial:ViewportProps) {
 
   function reportCamera(){
     const position = camera.position.clone().sub(orbit.target).divideScalar(camera.zoom).add(orbit.target)
+    // OrbitControls can introduce roundoff when rebuilding an unchanged view.
+    const saved = props.scene.camera
+    if (saved.projection === (camera===ortho?"orthographic":"perspective") &&
+        position.distanceTo(new T.Vector3(...saved.positionM)) < 1e-14 &&
+        orbit.target.distanceTo(new T.Vector3(...saved.targetM)) < 1e-14) return
     props.onCamera({positionM:position.toArray(),targetM:orbit.target.toArray(),projection: camera===ortho?'orthographic':'perspective'})
   }
 
