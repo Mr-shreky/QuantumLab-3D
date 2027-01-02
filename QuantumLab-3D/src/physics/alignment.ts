@@ -1,4 +1,4 @@
-import { type SceneObject, type SolveResult, type Vec3 } from '../contracts'
+import { type SceneObject, type SolveResult, type TraceSegment, type Vec3 } from '../contracts'
 import { difference, surface } from './geometry'
 
 function angle(a:Vec3,b:Vec3){
