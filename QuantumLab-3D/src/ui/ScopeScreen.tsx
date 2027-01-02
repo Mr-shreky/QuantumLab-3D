@@ -16,7 +16,7 @@ function nearest(samples:Point[],t:number) {
   return a && t-samples[a-1][0]<samples[a][0]-t?a-1:a
 }
 
-export function ScopeScreen({channels,unit}:{channels:Channel[],unit:string}) {
+export function ScopeScreen({channels,unit,motion}:{channels:Channel[],unit:string,motion?:(t:number)=>number}) {
   const id=useId()
   const [zoom,setZoom]=useState(1)
   const [gain,setGain]=useState(1)
@@ -120,6 +120,7 @@ export function ScopeScreen({channels,unit}:{channels:Channel[],unit:string}) {
       <label>Уровень центра<input type="range" value={offset} onChange={e=>setOffset(+e.target.value)}/></label>
     </div>
     <div className="daq-line">Курсор · {time(t)}
+      {motion&&<b>Ход зеркала · {fmt(motion(at)*1e6)} мкм</b>}
       {channels.map(({samples,name,color})=>{
         if(t<samples[0][0]||t>samples[samples.length-1][0]) return <b key={name}>{name} · —</b>
         const [at,u]=samples[nearest(samples,t)]
