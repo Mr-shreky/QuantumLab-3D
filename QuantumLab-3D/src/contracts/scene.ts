@@ -28,7 +28,18 @@ export type SceneObject = {
 export type Layer = 'rays' | 'directions' | 'labels' | 'dimensions'
   | 'amplitudes' | 'probabilities' | 'animation' | 'graphs'
 
+export interface LoopSettings {
+  kind: 'michelson' | 'sagnac' | 'fabry'
+  areaM2: number
+  turns: number
+  omega: number
+  gapM: number
+  index: number
+  reflectivity: number
+}
+
 export interface Bench {
+  loop?: LoopSettings
   lambdaM: number
   polarRad: number
   axisRad: number

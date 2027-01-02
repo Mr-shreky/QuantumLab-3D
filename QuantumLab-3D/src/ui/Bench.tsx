@@ -1,3 +1,5 @@
+import { Loops } from './Loops'
+import { loopDefaults } from '../physics/loops'
 import { Fringes } from './Fringes'
 import { useRef, useState } from 'react'
 import type { Bench } from '../contracts'
@@ -5,7 +7,7 @@ import { defaults, measureBench } from '../physics/bench'
 import type { EditorProps } from '../state/types'
 import './bench.css'
 
-const fields: [keyof Bench,string,number,number,number][] = [
+const fields: [Exclude<keyof Bench,'loop'>,string,number,number,number][] = [
   ['lambdaM','λ, нм',1000000000.0,400,900],
   ['polarRad','Поляризатор, °',57.29577951308232,-180,180],
   ['axisRad','Ось пластинки, °',57.29577951308232,-180,180],
@@ -28,8 +30,15 @@ export function OpticalBench({scene,onBench}: EditorProps) {
   return <>
     <button className="benchOpen" onClick={()=>dialog.current?.showModal()}>Стенд НТО</button>
     <dialog ref={dialog} className="bench" aria-label="Стенд НТО">
-      <h2>Стенд НТО · Майкельсон<button className="end" onClick={()=>dialog.current?.close()}>Закрыть</button></h2>
+      <h2>Стенд НТО<button className="end" onClick={()=>dialog.current?.close()}>Закрыть</button></h2>
+      <div className="fields loopTabs">
+        <button aria-pressed={!b.loop||b.loop.kind==='michelson'} onClick={()=>{if(b.loop)onBench({...b,loop:{...b.loop,kind:'michelson'}})}}>Майкельсон</button>
+        <button aria-pressed={b.loop?.kind==='sagnac'} onClick={()=>onBench({...b,loop:{...b.loop??loopDefaults,kind:'sagnac'}})}>Саньяк</button>
+        <button aria-pressed={b.loop?.kind==='fabry'} onClick={()=>onBench({...b,loop:{...b.loop??loopDefaults,kind:'fabry'}})}>Фабри — Перо</button>
+      </div>
       <p>Отдельный расчёт · synthetic · настройки сохраняются в .qlab. Сцена 3D и DAQ работают независимо.</p>
+      {b.loop&&b.loop.kind!=='michelson'?<Loops key={b.loop.kind} p={b.loop} lambda={b.lambdaM}
+        change={(loop,lambdaM)=>onBench({...b,loop,lambdaM})}/>:<>
       <p>Поляризатор → пластинка → анализатор → интерферометр → линза → фотодетектор</p>
       <div className="benchGrid">{fields.map(([k,label,scale,min,max])=>{
         const value = Number((b[k]*scale).toPrecision(12))
@@ -50,6 +59,7 @@ export function OpticalBench({scene,onBench}: EditorProps) {
       <progress max={1} value={m.signal}/>
       <button onClick={()=>{onBench(defaults);setReset(reset+1)}}>Сбросить стенд</button>
       <Fringes key={reset} b={b}/>
+      </>}
     </dialog>
   </>
 }
