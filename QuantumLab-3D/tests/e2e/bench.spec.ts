@@ -12,3 +12,16 @@ test('Стенд НТО сохраняет положение пьезоприв
   await open.click()
   await expect(dial).toHaveValue('3.164')
 })
+
+test('Юстировка m1 и возврат к опоре',async ({page})=>{
+  await page.goto('/')
+  await page.locator('.tree button').filter({hasText:'m1'}).click()
+  await page.getByText('Юстировка и линейка').click()
+  const panel=page.locator('.align')
+  await panel.getByRole('button',{name:'Y',exact:true}).click()
+  await panel.getByLabel('Шаг юстировки').selectOption('100')
+  await panel.getByText('+ 100 мкрад').click()
+  await expect(panel).toContainText('d0 · расхождение')
+  await panel.getByText('Вернуть').click()
+  await expect(panel).toContainText('d0 · совмещены')
+})

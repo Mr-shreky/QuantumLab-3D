@@ -108,3 +108,8 @@ p{margin:12px 16px;line-height:1.65;color:#bac6d6}
 .paths section p{color:var(--accent);margin:8px}
 .layers{flex-wrap:wrap;max-width:calc(100% - 122px)}
 @media(max-width:600px){.tabs{overflow:auto}.layers button{font-size:11px;padding:3px}}
+.align{margin:10px 0;font-size:12px}
+.align summary{cursor:pointer;color:var(--accent);padding:5px 0}
+.align select{opacity:1;position:static;color:inherit;width:100%;min-width:0}
+.align .fields button{background:#293442;margin:3px 0;flex:1}
+.align .fields select{flex:2}

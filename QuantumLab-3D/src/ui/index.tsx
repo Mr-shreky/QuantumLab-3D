@@ -1,3 +1,4 @@
+import { Alignment } from './Alignment'
 import { OpticalBench } from './Bench'
 import { Acquisition } from './Acquisition'
 import { Paths } from './Paths'
@@ -77,7 +78,7 @@ function Field({label,value,commit,axis}:{label:string,value:number,commit:(x:nu
     }}/></label>
 }
 
-function Inspector({obj,onChange,onAction,onRename}:Pick<EditorProps,'onChange'|'onAction'|'onRename'> & {obj?:SceneObject}){
+function Inspector({obj,onChange,onAction,onRename,scene,result}:Pick<EditorProps,'scene'|'result'|'onChange'|'onAction'|'onRename'> & {obj?:SceneObject}){
   if(!obj) return <><h2><SlidersHorizontal/>Инспектор</h2><p>Выберите прибор на столе или в списке сцены.</p></>
   const degrees=180/Math.PI
   const units:Record<string,[string,number]>={
@@ -91,6 +92,7 @@ function Inspector({obj,onChange,onAction,onRename}:Pick<EditorProps,'onChange'|
     </h2>
     <section key={obj.id}>
       <b>{obj.name}</b>
+      <Alignment obj={obj} scene={scene} result={result} onChange={onChange}/>
       {obj.type==='detector' && <label className="field">ID
         <input aria-label="ID детектора" defaultValue={obj.id} maxLength={32}
           onKeyDown={e=>{
@@ -177,7 +179,7 @@ export function Editor(p:EditorProps){
       </div>
       <div className="inspector">
         {p.error&&<p role="alert" className="warning">{p.error}</p>}
-        <Inspector {...p} obj={scene.objects.find(o=>o.id===selected)}/>
+        <Inspector key={p.documentId} {...p} obj={scene.objects.find(o=>o.id===selected)}/>
       </div>
     </aside>
   </div>

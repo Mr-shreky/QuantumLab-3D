@@ -15,6 +15,7 @@ export interface ViewportProps {
   onCamera: (camera: SceneDocument['camera']) => void
 }
 export interface EditorProps extends ViewportProps {
+  documentId: number
   viewport: React.ReactNode
   result: SolveResult
   canUndo: boolean
