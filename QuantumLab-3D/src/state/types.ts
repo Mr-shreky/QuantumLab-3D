@@ -21,6 +21,7 @@ export interface EditorProps extends ViewportProps {
   canRedo: boolean
   error: string
   onRename: (id: string, next: string) => void
+  onBench: (bench: NonNullable<SceneDocument['bench']>) => void
   onImport: (scene: SceneDocument) => void
   onTool: (tool: Tool) => void
   onSnap: () => void

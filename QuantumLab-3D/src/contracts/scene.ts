@@ -28,7 +28,23 @@ export type SceneObject = {
 export type Layer = 'rays' | 'directions' | 'labels' | 'dimensions'
   | 'amplitudes' | 'probabilities' | 'animation' | 'graphs'
 
+export interface Bench {
+  lambdaM: number
+  polarRad: number
+  axisRad: number
+  delayRad: number
+  analyzerRad: number
+  r: number
+  volts: number
+  gain: number
+  focusM: number
+  distanceM: number
+  radiusM: number
+  eta: number
+}
+
 export interface SceneDocument {
+  readonly bench?: Bench
   readonly format: 'quantumlab-scene'
   readonly version: 1
   readonly title: string
