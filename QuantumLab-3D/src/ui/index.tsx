@@ -1,3 +1,4 @@
+import { Training } from './Training'
 import { Alignment } from './Alignment'
 import { OpticalBench } from './Bench'
 import { Acquisition } from './Acquisition'
@@ -149,6 +150,7 @@ export function Editor(p:EditorProps){
     <aside className="catalog">
       <h2><Boxes/>Каталог</h2>
       <OpticalBench {...p}/>
+      <Training revision={p.result.revision} scene={scene}/>
       {(Object.keys(icons) as ElementType[]).map((type,i)=><div key={type}>
         {(i===0||i===2||i===6)&&<h3>{i===0?'Источники':i===2?'Оптика':'Регистрация'}</h3>}
         <button aria-label={titles[type]} title={'Добавить: '+titles[type]} onClick={()=>p.onAdd(type)}><Instrument type={type}/>{titles[type]}<Plus size={14}/></button>

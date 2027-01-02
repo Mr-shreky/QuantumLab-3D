@@ -19,6 +19,58 @@
         "eta"
       ],
       "properties": {
+        "loop": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "areaM2",
+            "turns",
+            "omega",
+            "gapM",
+            "index",
+            "reflectivity"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "michelson",
+                "sagnac",
+                "fabry"
+              ]
+            },
+            "areaM2": {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 1
+            },
+            "turns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "omega": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "gapM": {
+              "type": "number",
+              "minimum": 0.0001,
+              "maximum": 0.1
+            },
+            "index": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 2
+            },
+            "reflectivity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.98
+            }
+          }
+        },
         "lambdaM": {
           "type": "number",
           "minimum": 4e-07,

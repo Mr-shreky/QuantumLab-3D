@@ -12,3 +12,8 @@
 .fringes{border-top:1px solid var(--line);padding:14px 0}
 .fringes canvas{display:block;width:100%;height:auto;background:black}
 .fringes input[type=range]{appearance:auto;accent-color:var(--accent);margin:7px 0 12px}
+.loopCharts{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:10px}
+.loopCharts svg{width:100%;background:#101820;border-radius:8px}
+.catalog .loopTabs button[aria-pressed=true]{background:#214743;border-color:#65e4d1}
+.loopTabs{flex-wrap:wrap}
+.bench .loopRange{appearance:auto;accent-color:var(--accent);margin-bottom:10px}
