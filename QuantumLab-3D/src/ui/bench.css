@@ -9,3 +9,6 @@
 .benchGrid input:invalid{border-color:salmon}
 .catalog .bench h3{display:block;font-size:13px;text-transform:none;letter-spacing:0}
 .bench progress{width:100%;accent-color:var(--accent)}
+.fringes{border-top:1px solid var(--line);padding:14px 0}
+.fringes canvas{display:block;width:100%;height:auto;background:black}
+.fringes input[type=range]{appearance:auto;accent-color:var(--accent);margin:7px 0 12px}

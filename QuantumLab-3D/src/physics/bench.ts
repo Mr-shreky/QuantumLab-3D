@@ -31,3 +31,17 @@ export function measureBench(b: Bench) {
   const peak = transmission * 4*b.r*(1-b.r)*captured*b.eta
   return { transmission, w, shift, phase, peak, signal: peak*Math.cos(phase/2)**2 }
 }
+
+// Equal plane-wave amplitudes, adjustable intensity ratio q and relative wavefront curvature.
+export function screen(b:Bench, tilt:number, curvature:number, q:number){
+  const {shift,transmission}=measureBench(b)
+  const scale=transmission*b.r*(1-b.r)
+  const visibility=scale>Number.EPSILON**2?2*Math.sqrt(q)/(1+q):null
+  function path(x:number,y:number){
+    return 2*shift+x*Math.sin(tilt)+curvature*(x*x+y*y)/2
+  }
+  function irradiance(x:number,y:number){
+    return scale*(1+q+2*Math.sqrt(q)*Math.cos(2*Math.PI*path(x,y)/b.lambdaM))
+  }
+  return {visibility,path,irradiance}
+}

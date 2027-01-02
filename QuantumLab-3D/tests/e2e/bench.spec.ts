@@ -25,3 +25,13 @@ test('Юстировка m1 и возврат к опоре',async ({page})=>{
   await panel.getByText('Вернуть').click()
   await expect(panel).toContainText('d0 · совмещены')
 })
+
+test('Кольца и поляризация на экране',async ({page})=>{
+  await page.goto('/')
+  await page.getByRole('button',{name:'Стенд НТО'}).click()
+  await page.getByText('Кольца',{exact:true}).click()
+  await expect(page.locator('.fringes')).toContainText('Разность кривизн, 1/м · 1')
+  await page.getByLabel('Анализатор, °').fill('90')
+  await page.getByLabel('Анализатор, °').press('Enter')
+  await expect(page.locator('.fringes')).toContainText('не определена')
+})

@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { Fringes } from './Fringes'
+import { useRef, useState } from 'react'
 import type { Bench } from '../contracts'
 import { defaults, measureBench } from '../physics/bench'
 import type { EditorProps } from '../state/types'
@@ -21,6 +22,7 @@ const fields: [keyof Bench,string,number,number,number][] = [
 
 export function OpticalBench({scene,onBench}: EditorProps) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const [reset,setReset]=useState(0)
   const b = scene.bench ?? defaults
   const m = measureBench(b)
   return <>
@@ -46,7 +48,8 @@ export function OpticalBench({scene,onBench}: EditorProps) {
       <output>После анализатора {(100*m.transmission).toFixed(2)} % · Сдвиг {(1e9*m.shift).toFixed(2)} нм · Радиус 1/e² {(1e6*m.w).toFixed(1)} мкм</output>
       <h3>Сигнал d0 · {(100*m.signal).toFixed(3)} % от потока после поляризатора</h3>
       <progress max={1} value={m.signal}/>
-      <button onClick={()=>onBench(defaults)}>Сбросить стенд</button>
+      <button onClick={()=>{onBench(defaults);setReset(reset+1)}}>Сбросить стенд</button>
+      <Fringes key={reset} b={b}/>
     </dialog>
   </>
 }
