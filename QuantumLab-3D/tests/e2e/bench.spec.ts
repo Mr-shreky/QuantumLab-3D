@@ -35,3 +35,20 @@ test('Кольца и поляризация на экране',async ({page})=>
   await page.getByLabel('Анализатор, °').press('Enter')
   await expect(page.locator('.fringes')).toContainText('не определена')
 })
+
+test('Самостоятельное измерение и проверка результата',async ({page})=>{
+  await page.goto('/')
+  await page.getByLabel('Сцена',{exact:true}).selectOption('michelson')
+  await page.getByRole('button',{name:'Тренировка'}).click()
+  const panel=page.getByRole('dialog',{name:'Практикум Майкельсона'})
+  for(const v of ['0','2.59','5.19']){
+    await panel.getByLabel('Привод, В').fill(v)
+    await panel.getByRole('button',{name:'Измерить'}).click()
+  }
+  await expect(panel.locator('tbody tr')).toHaveCount(3)
+  await panel.getByLabel('Ответ, нм/В').fill('61')
+  await panel.getByRole('button',{name:'Проверить'}).click()
+  await expect(panel.locator('output')).toContainText('Верно')
+  await panel.getByRole('button',{name:'Новый вариант'}).click()
+  await expect(panel.locator('tbody tr')).toHaveCount(0)
+})
