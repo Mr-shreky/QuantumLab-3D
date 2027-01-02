@@ -1,0 +1,287 @@
+{
+  "format": "quantumlab-scene",
+  "version": 1,
+  "title": "Мах — Цендер · каскад",
+  "author": "QuantumLab 3D",
+  "objects": [
+    {
+      "id": "source",
+      "name": "Источник фотонов",
+      "type": "singlePhoton",
+      "positionM": [
+        -0.1,
+        0.0,
+        0.05
+      ],
+      "rotationRad": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "wavelengthM": 6.328e-07
+      }
+    },
+    {
+      "id": "bs1",
+      "name": "Делитель",
+      "type": "plateSplitter",
+      "positionM": [
+        0.0,
+        0.0,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0.7853981633974483,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "reflectance": 0.5
+      }
+    },
+    {
+      "id": "m1",
+      "name": "Зеркало",
+      "type": "mirror",
+      "positionM": [
+        0.0,
+        0.14,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0.7853981633974483,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {}
+    },
+    {
+      "id": "m2",
+      "name": "Зеркало",
+      "type": "mirror",
+      "positionM": [
+        0.14,
+        0.0,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0.7853981633974483,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {}
+    },
+    {
+      "id": "phase",
+      "name": "Фазовращатель",
+      "type": "phasePlate",
+      "positionM": [
+        0.07,
+        0.14,
+        0.05
+      ],
+      "rotationRad": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "phaseRad": 1.5707963267948966
+      }
+    },
+    {
+      "id": "bs2",
+      "name": "Делитель",
+      "type": "plateSplitter",
+      "positionM": [
+        0.14,
+        0.14,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0.7853981633974483,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "reflectance": 0.5
+      }
+    },
+    {
+      "id": "m3",
+      "name": "Зеркало",
+      "type": "mirror",
+      "positionM": [
+        0.14,
+        0.28,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0.7853981633974483,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {}
+    },
+    {
+      "id": "m4",
+      "name": "Зеркало",
+      "type": "mirror",
+      "positionM": [
+        0.28,
+        0.14,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0.7853981633974483,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {}
+    },
+    {
+      "id": "phase2",
+      "name": "Фазовращатель",
+      "type": "phasePlate",
+      "positionM": [
+        0.21,
+        0.28,
+        0.05
+      ],
+      "rotationRad": [
+        0,
+        1.5707963267948966,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "phaseRad": 1.5707963267948966
+      }
+    },
+    {
+      "id": "bs3",
+      "name": "Делитель",
+      "type": "plateSplitter",
+      "positionM": [
+        0.28,
+        0.28,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0.7853981633974483,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "reflectance": 0.5
+      }
+    },
+    {
+      "id": "d0",
+      "name": "Детектор",
+      "type": "detector",
+      "positionM": [
+        0.28,
+        0.36,
+        0.05
+      ],
+      "rotationRad": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "efficiency": 1
+      }
+    },
+    {
+      "id": "d1",
+      "name": "Детектор",
+      "type": "detector",
+      "positionM": [
+        0.36,
+        0.28,
+        0.05
+      ],
+      "rotationRad": [
+        0,
+        -1.5707963267948966,
+        0
+      ],
+      "apertureM": [
+        0.035,
+        0.035
+      ],
+      "params": {
+        "efficiency": 1
+      }
+    }
+  ],
+  "camera": {
+    "positionM": [
+      -0.12,
+      -0.5,
+      0.57
+    ],
+    "targetM": [
+      0.14,
+      0.14,
+      0.05
+    ],
+    "projection": "perspective"
+  },
+  "layers": {
+    "rays": true,
+    "directions": true,
+    "labels": true,
+    "dimensions": true,
+    "amplitudes": true,
+    "probabilities": true,
+    "animation": true,
+    "graphs": true
+  }
+}

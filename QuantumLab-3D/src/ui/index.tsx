@@ -1,3 +1,4 @@
+import { experiments } from '../state/experiments'
 import { Training } from './Training'
 import { Alignment } from './Alignment'
 import { OpticalBench } from './Bench'
@@ -23,11 +24,19 @@ function Header({scene,onImport,onAction,canUndo,canRedo}:EditorProps){
   return <header>
     <strong><Atom size={28}/>QuantumLab <small>3D</small></strong>
     <label className="menu"><Layers size={16}/><span className="scene-title" title={scene.title}>{scene.title || "Без названия"}</span><ChevronDown size={15}/>
-      <select aria-label="Сцена" value="" onChange={e=>onAction(e.target.value as 'mzi'|'michelson'|'empty')}>
+      <select aria-label="Сцена" value="" onChange={e=>{
+        const id=e.target.value
+        if(id==='mzi'||id==='michelson'||id==='empty') return onAction(id)
+        const preset=experiments.find(item=>item.id===id)
+        if(preset) onImport(preset.scene)
+      }}>
         <option value="" disabled>Выберите сцену</option>
         <option value="empty">Новый стол</option>
         <option value="mzi">Маха — Цендера</option>
         <option value="michelson">Майкельсона</option>
+        <optgroup label="Дополнительные схемы 3D">
+          {experiments.map(({id,scene})=><option key={id} value={id}>{scene.title}</option>)}
+        </optgroup>
       </select>
     </label>
     <SceneFiles scene={scene} onImport={onImport}/>
