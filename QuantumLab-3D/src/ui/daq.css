@@ -27,3 +27,10 @@ dialog.daq{width:1010px;max-width:95vw;max-height:92dvh;padding:0;white-space:no
 .daq input:focus-visible{outline:2px solid var(--accent)}
 .daq form button:hover:enabled{color:#112529;background:#9bf7e8}
 .daq-line button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.measurement .screen svg[role=img]{background:#051315;cursor:crosshair;display:block}
+.screen .phosphor{filter:drop-shadow(0 0 2px #4bd4c060)}
+.screen .sweep{animation:trace-sweep 3s linear infinite}
+@keyframes trace-sweep{from{transform:translateX(0)}to{transform:translateX(560px)}}
+.daq .screen input[type=range]{appearance:auto;padding:0;border:0;cursor:pointer}
+.screen .daq-pair{margin-top:8px}
+.screen .daq-line{font-variant-numeric:tabular-nums}

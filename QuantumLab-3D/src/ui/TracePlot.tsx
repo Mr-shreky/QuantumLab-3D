@@ -1,3 +1,4 @@
+import { ScopeScreen } from "./ScopeScreen"
 import { useState } from 'react'
 import type { Dataset } from '../contracts'
 
@@ -24,6 +25,7 @@ function points(rows: Dataset['rows'], column:number, low:number, high:number) {
 }
 
 export function TracePlot({data}:{data:Dataset}) {
+  const [scope,setScope]=useState(false)
   const [field,setField]=useState('signal')
   const [hidden,setHidden]=useState<string[]>([])
   const {metadata:m,columns,rows}=data
@@ -45,6 +47,7 @@ export function TracePlot({data}:{data:Dataset}) {
   const ticks=[0,.25,.5,.75,1]
   return <>
     <div className="daq-line">
+      {!scan&&rows.length>1&&<button onClick={()=>setScope(!scope)}>{scope?"Обычный график":"Вид осциллографа"}</button>}
       <select aria-label="Величина на графике" value={field} onChange={e=>setField(e.target.value)}>
         <option value="signal">Сигнал</option>
         <option value="counts">Отсчёты</option>
@@ -55,6 +58,9 @@ export function TracePlot({data}:{data:Dataset}) {
         ● {id==='source_return'?'Возврат (идеальный)':id}
       </button>)}
     </div>
+    {scope&&!scan&&rows.length>1&&shown.length?<ScopeScreen unit="отсч." channels={shown.map(({id,color,column})=>({
+      name:id,color,samples:rows.map(row=>[row[x],row[column]]),
+    }))}/>:
     <svg viewBox="0 0 610 300" role="img" aria-label={'Отсчёты по каналам. '+unit}>
       {ticks.map(t=><g key={t}>
         <path stroke="#313d49" d={`M70 ${245-t*220}h500 M${70+t*500} 25v220`}/>
@@ -65,6 +71,6 @@ export function TracePlot({data}:{data:Dataset}) {
       <text x="320" y="289" textAnchor="middle">{unit}</text>
       {shown.map(({id,color,column})=><polyline key={id} fill="none" stroke={color} strokeWidth="2"
         points={points(rows,column,low,high)}/>)}
-    </svg>
+    </svg>}
   </>
 }
