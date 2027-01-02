@@ -1,3 +1,4 @@
+import { Fit } from './Fit'
 import { noisy } from '../daq/spectrum'
 import { Spectrum } from './Spectrum'
 import { ScopeScreen } from "./ScopeScreen"
@@ -61,8 +62,8 @@ export function Scope({scene}:{scene:SceneDocument}) {
           <label>Шум σ, мВ<input type="number" defaultValue="0" min="0" step="any" onChange={e=>setSigma(e.target.valueAsNumber/1000)}/></label>
           <label>Seed шума<input type="number" defaultValue="42" min="0" onChange={e=>setSeed(e.target.valueAsNumber)}/></label>
         </div>
-        <label>Сравнить с TXT (с, В)
-          <input type="file" accept=".txt" onChange={async e=>{
+        <label>Сравнить с TXT / CSV (с, В)
+          <input type="file" accept=".txt,.csv" onChange={async e=>{
             const input=e.currentTarget
             const file=input.files?.[0]
             if(!file) return
@@ -83,6 +84,7 @@ export function Scope({scene}:{scene:SceneDocument}) {
       {error&&<p role="alert">{error}</p>}
       {points&&undersampled(config)&&<p role="alert">Шаг слишком велик для оценки формы сигнала. Уменьшите шаг, иначе колебания могут исчезнуть или исказиться.</p>}
       {points&&plot(points,reference,config)}
+      {!!reference.length&&<Fit key={reference.length} points={reference}/>}
       {points&&<Spectrum points={points}/>}
       <div className="daq-line exports">
         {points&&<button onClick={save}>Скачать модель TXT</button>}

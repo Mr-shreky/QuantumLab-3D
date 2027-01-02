@@ -61,3 +61,14 @@ test('Scope marker measures one sample and resets', async ({page})=>{
   await page.getByRole('button',{name:'Авто',exact:true}).click()
   await expect(delta).toHaveCount(0)
 })
+
+test('CSV и оценка неизвестной частоты',async ({page})=>{
+  await page.goto('/')
+  await page.getByLabel('Сцена',{exact:true}).selectOption('michelson')
+  await page.getByRole('button',{name:'DAQ',exact:true}).click()
+  await page.getByRole('button',{name:'Осциллограф'}).click()
+  const csv=Array.from({length:100},(_,i)=>[i/1000,Math.cos(i*Math.PI/5)].join(',')).join('\n')
+  await page.getByLabel('Сравнить с TXT').setInputFiles({name:'test.csv',mimeType:'text/csv',buffer:Buffer.from(csv)})
+  await page.getByText('Оценить гармонику файла').click()
+  await expect(page.getByText(/Частота 100.000 Гц/)).toBeVisible()
+})
