@@ -30,12 +30,12 @@ function Modes({ result, photon }: { photon:boolean, result: Extract<SolveResult
       return <section key={id}>
         <h3>{first.detectorId === 'source_return' ? 'Возвратный порт (идеальный)' : first.detectorId ?? 'Открытый выход'} · Мода {id}</h3>
         <table>
-          <thead><tr><th>Путь</th><th>Длина, мм</th><th>Δφ, °</th><th>Амплитуда</th></tr></thead>
+          <thead><tr><th>Путь</th><th>Длина, мм</th><th>ΔL, нм</th><th>Δφ, °</th><th>Амплитуда</th></tr></thead>
           <tbody>{paths.map(({elementIds, opticalLengthM, amplitude: b},i) => {
             const delta = Math.atan2(a.re*b.im-a.im*b.re, a.re*b.re+a.im*b.im)
             return <tr key={i}><td>{elementIds.join(' → ')}</td>
               <td>{(opticalLengthM*1000).toFixed(6)}</td>
-              <td>{(delta*180/Math.PI).toFixed(3)}</td><td>{amplitude(b)}</td></tr>
+              <td>{((opticalLengthM-first.opticalLengthM)*1e9).toFixed(3)}</td><td>{(delta*180/Math.PI).toFixed(3)}</td><td>{amplitude(b)}</td></tr>
           })}</tbody>
         </table>
         <p>ΣA = {amplitude(total)} · |ΣA|² = {intensity(total).toFixed(8)}</p>

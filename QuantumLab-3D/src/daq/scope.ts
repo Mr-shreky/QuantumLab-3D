@@ -8,6 +8,10 @@ export const defaults = {
   wavelengthM: 633e-9, fullScaleV: 1.8, dtS: 1e-6, nSamples: 5000,
 }
 
+export function displacement(c:typeof defaults,t:number){
+  return c.amplitudeM*Math.cos(2*Math.PI*c.frequencyHz*t+c.phaseRad)
+}
+
 export function simulateScope(scene: SceneDocument, config: typeof defaults): number[] {
   const { amplitudeM, frequencyHz, phaseRad, biasRad, wavelengthM, fullScaleV, dtS, nSamples } = config
   const depth = 4 * Math.PI * amplitudeM / wavelengthM
@@ -56,7 +60,7 @@ export function simulateScope(scene: SceneDocument, config: typeof defaults): nu
   // Смещение вдоль прошедшего луча меняет только фазу двойного прохода.
   const gain = dark ? 0 : fullScaleV * detector.params.efficiency
   return Array.from({ length: nSamples }, (_, i) => {
-    const shift = biasRad + depth * Math.cos(step * i + phaseRad)
+    const shift = biasRad + 4*Math.PI*displacement(config,i*dtS)/wavelengthM
     return gain * intensity(add(reference.amplitude, multiply(signal.amplitude, phase(shift))))
   })
 }

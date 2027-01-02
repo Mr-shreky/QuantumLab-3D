@@ -15,12 +15,14 @@ export interface ViewportProps {
   onCamera: (camera: SceneDocument['camera']) => void
 }
 export interface EditorProps extends ViewportProps {
+  documentId: number
   viewport: React.ReactNode
   result: SolveResult
   canUndo: boolean
   canRedo: boolean
   error: string
   onRename: (id: string, next: string) => void
+  onBench: (bench: NonNullable<SceneDocument['bench']>) => void
   onImport: (scene: SceneDocument) => void
   onTool: (tool: Tool) => void
   onSnap: () => void

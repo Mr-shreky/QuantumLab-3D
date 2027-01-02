@@ -1,6 +1,138 @@
 {
   "type": "object",
   "properties": {
+    "bench": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lambdaM",
+        "polarRad",
+        "axisRad",
+        "delayRad",
+        "analyzerRad",
+        "r",
+        "volts",
+        "gain",
+        "focusM",
+        "distanceM",
+        "radiusM",
+        "eta"
+      ],
+      "properties": {
+        "loop": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "areaM2",
+            "turns",
+            "omega",
+            "gapM",
+            "index",
+            "reflectivity"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "michelson",
+                "sagnac",
+                "fabry"
+              ]
+            },
+            "areaM2": {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 1
+            },
+            "turns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "omega": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "gapM": {
+              "type": "number",
+              "minimum": 0.0001,
+              "maximum": 0.1
+            },
+            "index": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 2
+            },
+            "reflectivity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.98
+            }
+          }
+        },
+        "lambdaM": {
+          "type": "number",
+          "minimum": 4e-07,
+          "maximum": 9e-07
+        },
+        "polarRad": {
+          "type": "number",
+          "minimum": -3.141592653589793,
+          "maximum": 3.141592653589793
+        },
+        "axisRad": {
+          "type": "number",
+          "minimum": -3.141592653589793,
+          "maximum": 3.141592653589793
+        },
+        "delayRad": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 6.283185307179586
+        },
+        "analyzerRad": {
+          "type": "number",
+          "minimum": -3.141592653589793,
+          "maximum": 3.141592653589793
+        },
+        "r": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "volts": {
+          "type": "number",
+          "minimum": -10.0,
+          "maximum": 10.0
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2e-07
+        },
+        "focusM": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.5
+        },
+        "distanceM": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.5
+        },
+        "radiusM": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 0.001
+        },
+        "eta": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
     "format": {
       "const": "quantumlab-scene"
     },

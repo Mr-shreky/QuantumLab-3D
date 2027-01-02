@@ -34,3 +34,7 @@ dialog.daq{width:1010px;max-width:95vw;max-height:92dvh;padding:0;white-space:no
 .daq .screen input[type=range]{appearance:auto;padding:0;border:0;cursor:pointer}
 .screen .daq-pair{margin-top:8px}
 .screen .daq-line{font-variant-numeric:tabular-nums}
+.screen svg[role=img]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.screen .scope-tools{justify-content:space-between;min-height:30px}
+.screen .scope-tools button{color:#dacbff;background:#332c49;padding:5px 9px}
+.screen .scope-delta{border-left:3px solid #bca3ff;padding:8px 10px;background:#221f31;color:#dacbff}

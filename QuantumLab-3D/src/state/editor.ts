@@ -22,6 +22,7 @@ export type Command =
   | { kind: 'import', scene: SceneDocument }
   | { kind: 'add', type: ElementType }
   | { kind: 'select', id: string | null }
+  | { kind: 'bench', bench: NonNullable<SceneDocument['bench']> }
   | { kind: 'change', object: SceneObject }
   | { kind: 'camera', camera: SceneDocument['camera'] }
   | { kind: 'layer', key: keyof SceneDocument['layers'] }
@@ -89,7 +90,7 @@ export function reduce(state: State, command: Command): State {
   const revision = state.revision + 1
   function commit(value: Omit<Snapshot,'documentId'>): State {
     if (!validateScene(value.scene)) return { ...state, error: 'Проверьте значения полей и лимит в 100 приборов.' }
-    return { ...next, ...value, revision, past: [...past.slice(-99), snapshot], future: [] }
+    return { ...next, ...value, revision: command.kind === 'bench' ? state.revision : revision, past: [...past.slice(-99), snapshot], future: [] }
   }
   switch (command.kind) {
     case 'undo':
@@ -98,7 +99,7 @@ export function reduce(state: State, command: Command): State {
       const previous = (undo ? past : future).at(-1)
       if (!previous) return state
       const switching = previous.documentId !== state.documentId
-      return { ...next, ...previous, revision, axis: null,
+      return { ...next, ...previous, revision: !switching && previous.scene.objects === objects ? state.revision : revision, axis: null,
         scene: switching ? previous.scene : { ...previous.scene, camera: scene.camera, layers },
         view: switching ? { kind:'restore', serial:state.view.serial+1 } : state.view,
         past: undo ? past.slice(0,-1) : [...past,snapshot],
@@ -121,6 +122,7 @@ export function reduce(state: State, command: Command): State {
         return { ...state, error: 'Нужен уникальный ID до 32 символов. Начните с a–z, далее a–z, 0–9 или _.' }
       return commit({scene:{ ...scene, objects:objects.map(o=>o.id===command.id ? {...o,id} : o) }, selected:id})
     }
+    case 'bench': return commit({scene:{...scene,bench:command.bench}, selected})
     case 'change': {
       if (!objects.some(o => o.id === command.object.id)) return state
       return commit({ scene: { ...scene, objects: objects.map(o => o.id === command.object.id ? command.object : o) }, selected })

@@ -1,0 +1,19 @@
+.catalog button.benchOpen,.catalog .bench button{height:32px;font-size:13px;width:auto;padding:6px 12px;color:var(--accent);margin:6px 0}
+.catalog button.benchOpen{width:100%;justify-content:center}
+.catalog .bench{width:760px;max-width:92vw;max-height:90vh;padding:18px 24px;font-size:13px}
+.catalog .bench h2{margin:0;justify-content:space-between;font-size:16px}
+.bench p{line-height:1.55;color:#bbc9d7}
+.benchGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.benchGrid input,.align select{display:block;background:#111720;padding:7px;border:1px solid #455364;border-radius:5px;margin-top:5px}
+.benchGrid input:focus{border-color:var(--accent)}
+.benchGrid input:invalid{border-color:salmon}
+.catalog .bench h3{display:block;font-size:13px;text-transform:none;letter-spacing:0}
+.bench progress{width:100%;accent-color:var(--accent)}
+.fringes{border-top:1px solid var(--line);padding:14px 0}
+.fringes canvas{display:block;width:100%;height:auto;background:black}
+.fringes input[type=range]{appearance:auto;accent-color:var(--accent);margin:7px 0 12px}
+.loopCharts{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:10px}
+.loopCharts svg{width:100%;background:#101820;border-radius:8px}
+.catalog .loopTabs button[aria-pressed=true]{background:#214743;border-color:#65e4d1}
+.loopTabs{flex-wrap:wrap}
+.bench .loopRange{appearance:auto;accent-color:var(--accent);margin-bottom:10px}

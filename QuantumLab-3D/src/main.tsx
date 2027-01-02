@@ -46,9 +46,10 @@ function App() {
     return () => window.removeEventListener('keydown', keydown)
   }, [tool])
 
-  return <Editor {...viewport} viewport={<Suspense fallback={<p>Загрузка 3D-сцены…</p>}><Viewport {...viewport}/></Suspense>} result={result}
+  return <Editor documentId={state.documentId} {...viewport} viewport={<Suspense fallback={<p>Загрузка 3D-сцены…</p>}><Viewport {...viewport}/></Suspense>} result={result}
     canUndo={!!state.past.length} canRedo={!!state.future.length} error={state.error}
     onRename={(id,next)=>dispatch({kind:'rename', id, next})}
+    onBench={bench => dispatch({kind:'bench',bench})}
     onImport={scene => dispatch({ kind:'import', scene })}
     onTool={tool => dispatch({ kind:'tool', tool })}
     onSnap={() => dispatch({ kind:'snap' })}

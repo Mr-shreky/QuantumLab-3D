@@ -5,6 +5,7 @@ test('U03 phase scan, downloads, scene recovery and partial cancellation', async
   test.setTimeout(100000)
   await page.goto('/')
   await page.waitForLoadState('networkidle')
+  await expect(page.getByTitle('Сохранить сцену')).toBeVisible()
   await page.context().setOffline(true)
   const sceneFile = page.waitForEvent('download')
   await page.getByTitle('Сохранить сцену').click()

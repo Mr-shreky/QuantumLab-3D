@@ -103,6 +103,7 @@ it('D05 сканирование фазы, длины волны и возвра
   expect(column(data, 'time_s')).toEqual([0, 0.01, 0.02, 0.03, 0.04])
   expect(column(data, 'scan_value')).toEqual([0, Math.PI / 2, Math.PI, 1.5 * Math.PI, 2 * Math.PI])
   column(data, 'd0_counts').forEach((v, i) => expect(v).toBeCloseTo([0, 50, 100, 50, 0][i], 6))
+  column(data, 'd1_counts').forEach((v, i) => expect(v).toBeCloseTo([100, 50, 0, 50, 100][i], 6))
   const wavelength = await acquire(michelson, { ...scan, nSamples: 2,
     scan: { parameter: 'wavelengthM', unit: 'm', elementId: 'source', start: 700e-9, end: 400e-9 } })
   expect(column(wavelength, 'scan_value')).toEqual([700e-9, 400e-9])
@@ -177,5 +178,23 @@ it('D06 точный числовой roundtrip, TXT, CSV с метаданны�
     const delimiter = format === 'txt' ? '\t' : ','
     expect(lines.shift()?.split(delimiter)).toEqual(data.columns)
     expect(lines.map(line => line.split(delimiter).map(Number))).toEqual(data.rows)
+  }
+})
+
+it('НТО-1 Майкельсон: отсчёты обоих выходов за период смещения зеркала', async () => {
+  const wavelengthM = 632.8e-9
+  const config = { ...fixed, shotNoise: false, nSamples: 2 }
+  for (let i = 0; i <= 8; i++) {
+    const shiftM = wavelengthM * i / 16
+    const objects = michelson.objects.map((o): SceneObject => {
+      if (o.id !== 'mx') return o
+      const [x, y, z] = o.positionM
+      return { ...o, positionM: [x + shiftM, y, z] }
+    })
+    const data = await acquire({ ...michelson, objects }, config)
+    expect(data.rows).toHaveLength(config.nSamples)
+    const bright = Math.cos(2 * Math.PI * shiftM / wavelengthM) ** 2
+    for (const v of column(data, 'd0_counts')) expect(v).toBeCloseTo(100 * bright, 6)
+    for (const v of column(data, 'source_return_counts')) expect(v).toBeCloseTo(100 * (1 - bright), 6)
   }
 })
